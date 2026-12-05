@@ -1,0 +1,23 @@
+{
+  "name": "tday-demo-action",
+  "version": "1.0.0",
+  "description": "GitHub Action: a narrated demo video of every merged pull request, recorded with tday.com on your own Mac.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "bun build src/index.ts --target=node --format=esm --outfile=dist/index.mjs",
+    "check-dist": "bun run build && git diff --exit-code -- dist/",
+    "lint": "oxlint --tsconfig ./tsconfig.json src/",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.0",
+    "oxlint": "^1.51.0",
+    "typescript": "^6.0.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tday-com/demo-action"
+  }
+}

@@ -1,0 +1,67 @@
+name: tday.com demo video
+description: Record a narrated demo video of every merged pull request with tday.com, on your own Mac with your own coding agent.
+author: tday.com
+branding:
+  icon: video
+  color: orange
+
+inputs:
+  api-key:
+    description: A tday.com GitHub Action key (tday.com, Settings > Integrations > GitHub Action). Pass it from a secret.
+    required: true
+  agent:
+    description: "The coding agent that records the demo on your Mac: claude, codex or custom. Default: the first one tday.com for Mac found."
+    required: false
+    default: ""
+  device:
+    description: "The Mac that records it, by its name or id. Default: your Mac with Demos from anywhere on and this repo added (the one seen last when several)."
+    required: false
+    default: ""
+  brand-id:
+    description: "The tday.com brand. Default: the brand this repo is connected to, or your only brand."
+    required: false
+    default: ""
+  wait:
+    description: Wait for the demo to finish and report the video link (the job stays running while the Mac records).
+    required: false
+    default: "false"
+  wait-minutes:
+    description: How long to wait when wait is true, in minutes.
+    required: false
+    default: "45"
+  comment:
+    description: Comment on the pull request with the run's link, and the video link once it is ready (needs pull-requests write permission).
+    required: false
+    default: "true"
+  fail-on-error:
+    description: Fail the job when no demo can be asked for or the recording fails. By default it only warns.
+    required: false
+    default: "false"
+  github-token:
+    description: The token used to comment on the pull request.
+    required: false
+    default: ${{ github.token }}
+  base-url:
+    description: The tday.com address.
+    required: false
+    default: https://tday.com
+
+outputs:
+  run-id:
+    description: The demo request's id.
+  run-url:
+    description: The run's live page on tday.com (for the account that owns the Mac).
+  status:
+    description: "queued, running, succeeded, failed, cancelled; skipped when the pull request was not merged; error when no demo could be asked for."
+  existing:
+    description: true when this pull request's demo at this commit had already been asked for (a re-run).
+  studio-url:
+    description: The demo in tday.com Studio, once uploaded.
+  share-url:
+    description: The demo's public share link, when it has one.
+  video-url:
+    description: The share link, else the Studio link, else empty.
+
+runs:
+  using: node24
+  main: dist/index.mjs
